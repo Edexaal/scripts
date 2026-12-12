@@ -5,7 +5,7 @@
 // @grant       none
 // @icon        https://external-content.duckduckgo.com/ip3/f95zone.to.ico
 // @license     Unlicense
-// @version     2.4.1
+// @version     2.4.2
 // @author      Edexal
 // @description Improves mobile experience
 // @homepageURL https://sleazyfork.org/en/scripts/546346-f95-mobile-upgrade
@@ -118,7 +118,7 @@
       position: absolute;
       content: attr(data-badge);
       top: -5px;
-      right: 5px;
+      left: 5px;
       background: #e02e2e;
       color: white;
       padding: 2px 4px; 
