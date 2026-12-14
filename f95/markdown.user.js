@@ -10,7 +10,7 @@
 // @grant       none
 // @icon        https://external-content.duckduckgo.com/ip3/f95zone.to.ico
 // @license     Unlicense
-// @version     1.5.3
+// @version     1.5.4
 // @author      Edexal
 // @description Use Markdown syntax in threads, posts, signatures and conversations.
 // @homepageURL https://sleazyfork.org/en/scripts/566411-f95-markdown
@@ -128,7 +128,7 @@
       list: initListFormat(["LIST", "LIST=1", "*"], /^(?:\s|&nbsp;)*-(?:\s|&nbsp;)*/, /^(?:\s|&nbsp;)*\d+\.(?:\s|&nbsp;)*/),
       spoiler: initSpoilerFormat(["SPOILER"], /^(?:\s|&nbsp;)*:{3}(?:\s|&nbsp;)*(?:spoiler)?/, /(?:\s|&nbsp;)*:{3}(?:\s|&nbsp;)*spoiler/, /^(?:\s|&nbsp;)*:{3}(?:\s|&nbsp;)*spoiler=(.+)/, ":::"),
       inlineSpoiler: initFormat(["ISPOILER"], /(?<!\\)\|\|/),
-      alignment: initSpoilerFormat(["RIGHT", "CENTER"], /^(?:\s|&nbsp;)*(?:&lt;){3}(?:\s|&nbsp;)*(?:right|center)?/, /^(?:\s|&nbsp;)*(?:&lt;){3}(?:\s|&nbsp;)*(?:right|center)/, /^(?:\s|&nbsp;)*(?:&lt;){3}(?:\s|&nbsp;)*(right|center)/, "&lt;&lt;&lt;"),
+      alignment: initSpoilerFormat(["RIGHT", "CENTER"], /^(?:\s|&nbsp;)*(?:&lt;){3}(?:\s|&nbsp;)*(?:right|center)?/, /(?:\s|&nbsp;)*(?:&lt;){3}(?:\s|&nbsp;)*(?:right|center)/, /(?:\s|&nbsp;)*(?:&lt;){3}(?:\s|&nbsp;)*(right|center)/, "&lt;&lt;&lt;"),
       color: initColorFormat(["COLOR"], /(?<!\\)%#[a-fA-F0-9]{6}%/, /(?<!\\)%{2}/, /%(#[a-fA-F0-9]{6})%/),
     };
   }
@@ -180,10 +180,11 @@
     const textBoxEl = Edexal.$(EL.textbox);
     for (let i = 0; i < format.indexes.length; i++) {
       format.type = getType(format, textBoxEl, i) ?? format.type;
-      const alignTag = format.type === "right" ? format.tags[0] : format.tags[1];
+      const extraPrefix = format.type?.replace(/(right|center)/i,"") || "";
+      const alignTag = format.type.endsWith("right") ? format.tags[0] : format.tags[1];
       if (!!textBoxEl.children[format.indexes[i]].innerHTML.match(format.startRegex)) {
         let tag = `[${alignTag}]`;
-        textBoxEl.children[format.indexes[i]].outerHTML = `<p>${tag}</p>`;
+        textBoxEl.children[format.indexes[i]].outerHTML = `<p>${extraPrefix}${tag}</p>`;
       } else {
         let tag = `[/${alignTag}]`;
         let lineTxt = textBoxEl.children[format.indexes[i]].innerHTML;
