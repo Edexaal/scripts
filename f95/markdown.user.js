@@ -10,7 +10,7 @@
 // @grant       none
 // @icon        https://external-content.duckduckgo.com/ip3/f95zone.to.ico
 // @license     Unlicense
-// @version     1.5.4
+// @version     1.5.5
 // @author      Edexal
 // @description Use Markdown syntax in threads, posts, signatures and conversations.
 // @homepageURL https://sleazyfork.org/en/scripts/566411-f95-markdown
@@ -115,7 +115,7 @@
   function defaultFormats() {
     return {
       bold: initFormat(["strong"], /(?<!\\)\*\*/),
-      italic: initFormat(["em"], /(?<!\\)(?<!_)_(?!_)/),
+      italic: initFormat(["em"], /(?<!\\|_|"|')_(?!_)/),
       underline: initFormat(["U"], /(?<!\\)(?<!_)_{2}(?!_)/),
       strikethrough: initFormat(["s"], /(?<!\\)~~/),
       inlineCode: initFormat(["ICODE"], /(?<![\\`])`(?!``)/),
@@ -126,7 +126,7 @@
       header2: initHeader(["HEADING=2", "HEADING"], /^(?:\s|&nbsp;)*(?<!\\)##(?!#)(?:\s|&nbsp;)*/),
       header3: initHeader(["HEADING=3", "HEADING"], /^(?:\s|&nbsp;)*(?<!\\)###(?:\s|&nbsp;)*/),
       list: initListFormat(["LIST", "LIST=1", "*"], /^(?:\s|&nbsp;)*-(?:\s|&nbsp;)*/, /^(?:\s|&nbsp;)*\d+\.(?:\s|&nbsp;)*/),
-      spoiler: initSpoilerFormat(["SPOILER"], /^(?:\s|&nbsp;)*:{3}(?:\s|&nbsp;)*(?:spoiler)?/, /(?:\s|&nbsp;)*:{3}(?:\s|&nbsp;)*spoiler/, /^(?:\s|&nbsp;)*:{3}(?:\s|&nbsp;)*spoiler=(.+)/, ":::"),
+      spoiler: initSpoilerFormat(["SPOILER"], /(?:\s|&nbsp;)*:{3}(?:\s|&nbsp;)*(?:spoiler)?/, /(?:\s|&nbsp;)*:{3}(?:\s|&nbsp;)*spoiler/, /^(?:\s|&nbsp;)*:{3}(?:\s|&nbsp;)*spoiler=(.+)/, ":::"),
       inlineSpoiler: initFormat(["ISPOILER"], /(?<!\\)\|\|/),
       alignment: initSpoilerFormat(["RIGHT", "CENTER"], /^(?:\s|&nbsp;)*(?:&lt;){3}(?:\s|&nbsp;)*(?:right|center)?/, /(?:\s|&nbsp;)*(?:&lt;){3}(?:\s|&nbsp;)*(?:right|center)/, /(?:\s|&nbsp;)*(?:&lt;){3}(?:\s|&nbsp;)*(right|center)/, "&lt;&lt;&lt;"),
       color: initColorFormat(["COLOR"], /(?<!\\)%#[a-fA-F0-9]{6}%/, /(?<!\\)%{2}/, /%(#[a-fA-F0-9]{6})%/),
@@ -243,7 +243,8 @@
   }
 
   function infoGather(lineTxt, format, i) {
-    if (lineTxt.search(format.regex) !== -1) {
+    const validBlockCode = lineTxt.search(format.regex);
+    if (validBlockCode !== -1) {
       format.indexes.push(i);
     }
   }
