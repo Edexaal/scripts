@@ -1,11 +1,11 @@
 // ==UserScript==
 // @name        F95 Badge Settings
 // @namespace   1330126-edexal
-// @match       https://f95zone.to/members/*/#f95pf-badges
+// @match       https://f95zone.to/members/*
 // @grant       none
 // @icon        https://external-content.duckduckgo.com/ip3/f95zone.to.ico
 // @license     Unlicense
-// @version     1.0
+// @version     1.0.1
 // @author      Edexal
 // @description Show/Hide earned/unearned trophies on the badges page.
 // @homepageURL https://sleazyfork.org/en/scripts/611307-f95-trophy-page-badge-toggle
@@ -74,11 +74,23 @@
     return div;
   }
   
-  function run() {
+  function applyButtons() {
     const btnSect = createBtnSection();
     const formSect = Edexal.$('.f95tp-unlockChoice');
     formSect.after(btnSect);
   }
   
-  setTimeout(run,3000);
+  function observeBadgesTab(records, obs) {
+    if (records[0].target.ariaExpanded !== "true") return;
+    setTimeout(applyButtons, 2000);
+    obs.disconnect();
+  }
+  
+  function run() {
+    if(!Edexal.$('#f95pf-badges')) return;
+    const obs = new MutationObserver(observeBadgesTab);
+    obs.observe(Edexal.$('[aria-labelledby="f95pf-badges"]'), {attributeFilter: ['aria-expanded']});
+  }
+  
+  setTimeout(run,1000);
 })();
